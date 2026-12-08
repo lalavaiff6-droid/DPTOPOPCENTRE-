@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP TOP OF CENTER</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #141b29;
+      --card-2: #1b2436;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #3b82f6;
+      --tag: #f59e0b;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 48px; }
+    header {
+      background: linear-gradient(135deg, #111827, #1e293b);
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.25rem; letter-spacing: 0.5px; }
+    header p { font-size: 0.8rem; color: var(--muted); }
+    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active { background: var(--accent-2); border-color: var(--accent-2); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+    .pkg {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+      position: relative;
+    }
+    .pkg.selected { border-color: var(--accent); background: var(--card-2); box-shadow: 0 0 0 1px var(--accent); }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--tag);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pkg-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .pkg-price { font-size: 1.05rem; font-weight: 800; color: #4ade80; }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .box h2 { font-size: 1rem; margin-bottom: 12px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; margin-top: 10px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .qr-wrap { text-align: center; margin-top: 8px; }
+    .qr-wrap img {
+      max-width: 220px;
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      padding: 6px;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #052e16;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .note { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="DP TOP OF CENTER" onerror="this.style.display='none'" />
+    <div>
+      <h1>DP TOP OF CENTER</h1>
+      <p>Fast & Trusted Top-Up Store • NPR</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="packages"></div>
+
+    <div class="box">
+      <h2>१. Player / Account विवरण</h2>
+      <label for="uid">Player UID / ID / Email</label>
+      <input id="uid" type="text" placeholder="उदाहरण: 1234567890" />
+
+      <label for="ign">Player Name (Optional)</label>
+      <input id="ign" type="text" placeholder="नाम वा Nickname" />
+    </div>
+
+    <div class="box">
+      <h2>२. eSewa / QR पेमेन्ट</h2>
+      <p style="font-size:0.85rem;color:#cbd5e1;margin-bottom:10px;">
+        तलको QR स्क्यान गरी तोकिएको रकम पठाउनुहोस् र WhatsApp मा स्क्रिनसट पठाउनुहोस्।
+      </p>
+      <div class="qr-wrap">
+        <img src="qr.jpg" alt="Payment QR" onerror="this.alt='qr.jpg अपलोड गरेपछि QR यहाँ देखिन्छ'" />
+      </div>
+      <button class="btn" onclick="orderWhatsApp()">WhatsApp मा अर्डर पठाउनुहोस्</button>
+      <p class="note">अर्डर पठाएपछि भुक्तानीको स्क्रिनसट अवश्य पठाउनुहोस्।</p>
+    </div>
+  </div>
+
+  <script>
+    // यहाँ आफ्नो WhatsApp नम्बर (देशको कोड 977 सहित) राख्नुहोस्:
+    const WHATSAPP_NUMBER = "9779800000000";
+
+    const DATA = {
+      "Free Fire": [
+        { name: "115 Diamonds", price: "Rs. 130", tag: "POPULAR" },
+        { name: "240 Diamonds", price: "Rs. 265", tag: "BEST" },
+        { name: "610 Diamonds", price: "Rs. 660", tag: "HOT" },
+        { name: "Weekly Membership", price: "Rs. 210", tag: "7 DAYS" }
+      ],
+      "Mobile Legends": [
+        { name: "86 Diamonds", price: "Rs. 185", tag: "FAST" },
+        { name: "172 Diamonds", price: "Rs. 365", tag: "POPULAR" },
+        { name: "257 Diamonds", price: "Rs. 545", tag: "VALUE" },
+        { name: "Weekly Diamond Pass", price: "Rs. 235", tag: "7 DAYS" }
+      ],
+      "eFootball": [
+        { name: "130 Coins", price: "Rs. 160", tag: "FAST" },
+        { name: "300 Coins", price: "Rs. 360", tag: "POPULAR" },
+        { name: "550 Coins", price: "Rs. 650", tag: "BEST" },
+        { name: "1040 Coins", price: "Rs. 1220", tag: "PRO" }
+      ],
+      "Netflix": [
+        { name: "1 Profile (1 Month)", price: "Rs. 220", tag: "HD" },
+        { name: "1 Profile (3 Months)", price: "Rs. 600", tag: "SAVE" }
+      ]
+    };
+
+    let currentCat = Object.keys(DATA)[0];
+    let selectedPkg = DATA[currentCat][0];
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      Object.keys(DATA).forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (cat === currentCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentCat = cat;
+          selectedPkg = DATA[cat][0];
+          renderTabs();
+          renderPackages();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById("packages");
+      grid.innerHTML = "";
+      DATA[currentCat].forEach(pkg => {
+        const div = document.createElement("div");
+        div.className = "pkg" + (pkg.name === selectedPkg.name ? " selected" : "");
+        div.innerHTML = `
+          <span class="badge">${pkg.tag}</span>
+          <div class="pkg-title">${pkg.name}</div>
+          <div class="pkg-price">${pkg.price}</div>
+        `;
+        div.onclick = () => {
+          selectedPkg = pkg;
+          renderPackages();
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    function orderWhatsApp() {
+      const uid = document.getElementById("uid").value.trim();
+      const ign = document.getElementById("ign").value.trim();
+      if (!uid) {
+        alert("कृपया Player UID / ID / Email राख्नुहोस्।");
+        return;
+      }
+      const msg =
+`नमस्ते DP TOP OF CENTER!
+सेवा: ${currentCat}
+प्याकेज: ${selectedPkg.name} (${selectedPkg.price})
+UID/ID: ${uid}
+Name: ${ign || "N/A"}
+मैले QR पेमेन्ट गरेको छु, स्क्रिनसट पठाउँदैछु।`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    renderTabs();
+    renderPackages();
+  </script>
+</body>
+</html>
